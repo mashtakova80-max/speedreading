@@ -53,7 +53,7 @@ Games.schulte=function(root){
     const draw=()=>{
       grid.innerHTML='';
       cells.forEach(c=>{
-        const cls='cell'+(c.found?' ok':'')+(lvl===1&&!c.found&&c.s===symbols[next]?' hint':'');
+        const cls='cell'+(c.found&&lvl===1?' ok':'')+(lvl===1&&!c.found&&c.s===symbols[next]?' hint':'');
         grid.appendChild($('button',{class:cls,onclick:ev=>press(c,ev.currentTarget)},c.s));
       });
     };
